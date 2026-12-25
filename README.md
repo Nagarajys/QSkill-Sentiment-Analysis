@@ -13,6 +13,14 @@ python app.py
 
 Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser.
 
+## Deploy to Render
+
+1. Sign in to [Render](https://dashboard.render.com/) with GitHub.
+2. Choose **New > Blueprint**.
+3. Select this repository and apply the `render.yaml` configuration.
+4. Use the public `*.onrender.com` URL Render gives the service.
+5. Add that URL to the repository's **About** section or set it as the homepage URL in repository settings.
+
 ## Run tests
 
 ```bash
