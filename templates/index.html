@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Analyze the sentiment of text with TextBlob.">
+  <title>Sentiment Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Sentiment Studio home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>sentiment<span class="brand-light">studio</span></span>
+      </a>
+      <span class="powered-by"><span class="status-dot"></span> Powered by TextBlob</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span></span> A little clarity in every sentence</div>
+      <h1>Read between<br>the <span>feelings.</span></h1>
+      <p class="intro">Give your words a quick read. Discover the sentiment behind any message, note, or thought.</p>
+    </section>
+
+    <section class="workspace" aria-label="Sentiment analyzer">
+      <form class="analyzer" method="post">
+        <div class="form-heading">
+          <label for="text">Your text</label>
+          <span>PASTE OR TYPE BELOW</span>
+        </div>
+        <textarea id="text" name="text" placeholder="“The little things make my day — this is exactly what I needed.”" required>{{ text }}</textarea>
+        <div class="form-footer">
+          <span class="privacy-note"><span aria-hidden="true">↗</span> Your text stays yours. Nothing is stored.</span>
+          <button type="submit">Analyze sentiment <span aria-hidden="true">→</span></button>
+        </div>
+        {% if error %}
+        <p class="error" role="alert">{{ error }}</p>
+        {% endif %}
+      </form>
+
+      {% if result %}
+      <section class="result-card" aria-live="polite" aria-labelledby="result-title">
+        <div class="result-topline">
+          <span id="result-title">YOUR RESULT</span>
+          <span class="result-icon" aria-hidden="true">✳</span>
+        </div>
+        <div class="sentiment sentiment-{{ result.label|lower }}">
+          <span class="sentiment-dot"></span>{{ result.label }}
+        </div>
+        <p class="result-caption">That’s the overall feeling we picked up.</p>
+        <div class="scores">
+          <div class="score">
+            <div class="score-label">Polarity <span>−1 to +1</span></div>
+            <div class="score-value">{{ "%.3f"|format(result.polarity) }}</div>
+            <div class="meter"><span style="--score: {{ ((result.polarity + 1) / 2 * 100)|round(1) }}%"></span></div>
+          </div>
+          <div class="score">
+            <div class="score-label">Subjectivity <span>0 to 1</span></div>
+            <div class="score-value">{{ "%.3f"|format(result.subjectivity) }}</div>
+            <div class="meter"><span style="--score: {{ (result.subjectivity * 100)|round(1) }}%"></span></div>
+          </div>
+        </div>
+        <p class="score-hint"><strong>Polarity</strong> measures positive or negative tone. <strong>Subjectivity</strong> estimates how opinion-based the text is.</p>
+      </section>
+      {% else %}
+      <aside class="guide-card">
+        <div class="guide-icon" aria-hidden="true">✳</div>
+        <div>
+          <p class="guide-title">A quick guide</p>
+          <p><strong>Polarity</strong> tells you if the tone leans positive or negative.</p>
+          <p><strong>Subjectivity</strong> shows whether it feels like an opinion or a fact.</p>
+        </div>
+      </aside>
+      {% endif %}
+    </section>
+
+    <footer class="page-footer">
+      <span>Made for curious minds.</span>
+      <span>Simple words. Useful insights.</span>
+    </footer>
+  </main>
+</body>
+</html>
